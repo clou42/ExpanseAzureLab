@@ -882,6 +882,12 @@ resource "azurerm_linux_web_app" "tycho-terminal" {
     # pick passwordless on App Service
     AZURE_SQL_AUTHENTICATIONTYPE = "azure-active-directory-default"
 
+    # Docking diagnostics use a separate queue bus and worker identity.
+    DOCKING_MODE          = "azure"
+    DOCKING_QUEUE_ACCOUNT = azurerm_storage_account.docking_bus.name
+    DOCKING_REQUEST_QUEUE = azurerm_storage_queue.docking_requests.name
+    DOCKING_RESULTS_QUEUE = azurerm_storage_queue.docking_results.name
+
     # optional: leave CS path available; if set, it wins over MI
     # SQLSERVER_CONNECTION_STRING = "Server=tcp:${azurerm_mssql_server.tycho.fully_qualified_domain_name},1433;Initial Catalog=${azurerm_mssql_database.tycho-db.name};User ID=...;Password=...;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
 

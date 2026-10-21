@@ -58,6 +58,24 @@ The folks working for the OPA on the Tycho terminal clearly prioritize function 
 
 In the leaked environment variables the URL of the deployed source code can be found. That one leaks the name of the storage account labpallas which also holds some other juicy information, like Alex's credentials. 
 
+#### Docking Dispatch (queued worker identity)
+
+The Docking page now queues a telemetry diagnostic and displays the worker's
+output once it completes. The request crosses three boundaries: Tycho's web
+handler, a dedicated Storage Queue, and a Function with Run Command rights on
+Rocinante and Scopuli only.
+
+The visible vessel selection is not the whole dispatch request. Compare the
+web handler's accepted fields with the worker's chosen VM target. The worker
+also builds its host lookup as a shell command from the queued telemetry host.
+Together these flaws give a new Tycho → Scopuli foothold, after which the
+Scopuli managed identity's existing Donnager path applies. The full result is
+returned to the Operations Feed; allow a few minutes for Run Command to finish.
+
+This path is separate from the web app's SQL injection and proxy. For a clean
+exercise, start at `/docking` and use the public Tycho source package only as
+a source-code clue. The worker role is deliberately scoped to the two lab VMs.
+
 ### SSH to Rocinante via Azure AD
 
 ![AzureAD SSH: Operator → Rocinante](snippets/ssh_aad.png)
