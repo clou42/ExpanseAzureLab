@@ -27,10 +27,13 @@ The `job_title` field in `users.csv` determines a user's permissions. Role bindi
 
 ## Service principals & managed identities
 
-These are surfaced by the verbose output (`verbose = true`) for direct access.
+Some entry credentials are surfaced by the verbose output (`verbose = true`);
+the roles are defined in Terraform.
 
 - **Privileged SP (`Protomolecule`)** — `Contributor` on the resource group; an additional entry point. Outputs: `priv_sp_proto_client_id`, `priv_sp_proto_client_secret`, `tenant_id`.
 - **Tycho DB admin SP** — administrator of the `Tycho` database. Outputs: `tycho_db_sa_sp_client_id`, `tycho_db_sp_client_secret`, `tenant_id`.
+- **Tycho web app MI** — `Storage Queue Data Contributor` on the dedicated docking account; submits jobs and collects results.
+- **Docking worker MI** — Run Command on `Rocinante` and `Scopuli` only; executes queued diagnostics under its own identity.
 - **`Alex` and `Jim`** — code-execution privileges on the `Rocinante` VM, usable as a direct entry.
 - **`KeysToTheScopuli` MI** — attached to the `Rocinante` VM; allows `RunCommand` / `Extensions/Write` on the `Scopuli` VM. Output: `KeysToTheScopuli_MI_principal_id`.
 - **`JovianAccess` MI** — attached to the `Donnager` VM; can read the `Ganymede` Key Vault. The `Scopuli` VM identity can `RunCommand` on `Donnager`. Outputs: `Donnager_MI_principal_id`, `Donnager_admin_user`, `Donnager_public_IP` (RDP).

@@ -60,21 +60,24 @@ In the leaked environment variables the URL of the deployed source code can be f
 
 #### Docking Dispatch (queued worker identity)
 
-The Docking page now queues a telemetry diagnostic and displays the worker's
-output once it completes. The request crosses three boundaries: Tycho's web
-handler, a dedicated Storage Queue, and a Function with Run Command rights on
-Rocinante and Scopuli only.
+`/docking` stores a job in `tycho-db`, sends it through a Storage Queue, and
+shows the Function worker's result in the Operations Feed. The form offers only
+Rocinante, but the handler accepts an extra `targetVm` field. The worker uses
+that target and interpolates `probeTarget` into a shell host lookup.
 
-The visible vessel selection is not the whole dispatch request. Compare the
-web handler's accepted fields with the worker's chosen VM target. The worker
-also builds its host lookup as a shell command from the queued telemetry host.
-Together these flaws give a new Tycho → Scopuli foothold, after which the
-Scopuli managed identity's existing Donnager path applies. The full result is
-returned to the Operations Feed; allow a few minutes for Run Command to finish.
+From the whitelisted client, submit a harmless proof of command execution:
 
-This path is separate from the web app's SQL injection and proxy. For a clean
-exercise, start at `/docking` and use the public Tycho source package only as
-a source-code clue. The worker role is deliberately scoped to the two lab VMs.
+```bash
+curl -i "https://[tycho_terminal_webapp_fqdn]/docking" \
+  --data-urlencode 'ship=Rocinante' \
+  --data-urlencode 'targetVm=Scopuli' \
+  --data-urlencode 'probeTarget=localhost; hostname; id'
+```
+
+The response redirects to `/docking`. Wait for the job to complete; the feed
+shows the command output from Scopuli. This gives a Tycho → queued worker →
+Scopuli foothold; continue with [Pivot from Scopuli to Donnager](#pivot-from-scopuli-to-donnager).
+The worker's Run Command role is scoped to Rocinante and Scopuli.
 
 ### SSH to Rocinante via Azure AD
 
