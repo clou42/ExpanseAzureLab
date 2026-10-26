@@ -91,21 +91,6 @@ It runs `terraform init` and then the three Terraform apply steps in the correct
 - `--destroy` — tear the lab down again (add `--auto-approve` to skip the confirmation prompt).
 - `--help` — the full option list.
 
-The bundled Tycho ZIP contains the web app and its production dependencies. If
-you edit the sibling `tycho-terminal-webapp` checkout, rebuild the app and the
-docking worker packages before applying Terraform:
-
-```bash
-./build_tycho_package.sh
-./deploy.sh
-```
-
-The docking board stores requests in `tycho-db` and sends diagnostics through a
-dedicated queue-triggered Function. The worker's managed identity can invoke
-Run Command only on Rocinante and Scopuli. Local web-app runs simulate a
-completed diagnostic when `DOCKING_QUEUE_ACCOUNT` is absent; the Azure dispatch
-path is active in the deployed lab.
-
 ### Manual deployment (Terraform)
 
 If you prefer to run the steps yourself — this is exactly what `deploy.sh` automates — make sure you are inside the `tfscripts` folder for the following commands.
