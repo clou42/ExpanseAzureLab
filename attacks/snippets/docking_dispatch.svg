@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="210" viewBox="0 0 1040 210" font-family="monospace">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="90%"><stop offset="0%" stop-color="#0b1330"/><stop offset="100%" stop-color="#05070f"/></radialGradient>
+<linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#13203f"/><stop offset="100%" stop-color="#0e1730"/></linearGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/></filter>
+</defs>
+<rect width="1040" height="210" fill="url(#bg)"/>
+<g fill="#cfe0ff"><circle cx="73" cy="31" r="0.8" opacity="0.5"/><circle cx="320" cy="154" r="0.8" opacity="0.4"/><circle cx="566" cy="27" r="0.7" opacity="0.5"/><circle cx="790" cy="173" r="0.8" opacity="0.4"/><circle cx="990" cy="42" r="0.7" opacity="0.5"/></g>
+<rect x="3" y="3" width="1034" height="204" rx="12" fill="none" stroke="#26345c" stroke-width="1.2" opacity="0.7"/>
+<text x="24" y="37" font-size="14" fill="#6fe3b8" letter-spacing="2">DOCKING DISPATCH  /  RUN COMMAND RCE</text>
+<g fill="none" stroke="#6fe3b8" stroke-linecap="round">
+<path d="M238 122 H282" stroke-width="7" opacity="0.12"/><path d="M238 122 H282" stroke-width="2.6"/>
+<path d="M498 122 H542" stroke-width="7" opacity="0.12"/><path d="M498 122 H542" stroke-width="2.6"/>
+<path d="M758 122 H802" stroke-width="7" opacity="0.12"/><path d="M758 122 H802" stroke-width="2.6"/>
+</g>
+<g fill="#6fe3b8"><path d="M288 122 L277 117 L281 122 L277 127 Z"/><path d="M548 122 L537 117 L541 122 L537 127 Z"/><path d="M808 122 L797 117 L801 122 L797 127 Z"/></g>
+<g fill="#05070f" stroke="#6fe3b8" stroke-width="1"><rect x="204" y="67" width="114" height="19" rx="9.5"/><rect x="460" y="67" width="120" height="19" rx="9.5"/><rect x="753" y="67" width="112" height="19" rx="9.5"/></g>
+<g fill="#6fe3b8" font-size="11.5" text-anchor="middle"><text x="261" y="81">submit job</text><text x="520" y="81">queued job</text><text x="809" y="81">Run Command</text></g>
+<g fill="url(#cg)" filter="url(#sf)"><rect x="24" y="91" width="214" height="80" rx="11" stroke="#ffcf4d" stroke-width="1.8"/><rect x="288" y="91" width="210" height="80" rx="11" stroke="#6fe3b8" stroke-width="1.8"/><rect x="548" y="91" width="210" height="80" rx="11" stroke="#6fe3b8" stroke-width="1.8"/><rect x="808" y="91" width="208" height="80" rx="11" stroke="#7fa8ff" stroke-width="1.8"/></g>
+<g><rect x="24" y="91" width="6" height="80" rx="3" fill="#ffcf4d"/><rect x="288" y="91" width="6" height="80" rx="3" fill="#6fe3b8"/><rect x="548" y="91" width="6" height="80" rx="3" fill="#6fe3b8"/><rect x="808" y="91" width="6" height="80" rx="3" fill="#7fa8ff"/></g>
+<g fill="none" stroke-width="2"><circle cx="51" cy="125" r="12" stroke="#ffcf4d"/><ellipse cx="51" cy="125" rx="5" ry="12" stroke="#ffcf4d"/><path d="M39 125 H63" stroke="#ffcf4d"/><rect x="307" y="112" width="25" height="25" rx="2" stroke="#6fe3b8"/><path d="M311 118 H328 M311 124 H328 M311 130 H323" stroke="#6fe3b8"/><rect x="567" y="112" width="25" height="25" rx="2" stroke="#6fe3b8"/><path d="M571 118 H588 M571 124 H588 M571 130 H583" stroke="#6fe3b8"/><rect x="827" y="115" width="27" height="19" rx="2" stroke="#7fa8ff"/><path d="M833 139 H850 M840 134 V139" stroke="#7fa8ff"/></g>
+<g fill="#e8eefc" font-size="15.5" font-weight="bold"><text x="73" y="128">Tycho Terminal</text><text x="343" y="128">Docking Queue</text><text x="603" y="128">Docking Worker</text><text x="865" y="128">Rocinante</text></g>
+<g fill="#8fa3c8" font-size="11.5"><text x="73" y="148">App Service</text><text x="343" y="148">Storage requests</text><text x="603" y="148">Function · own MI</text><text x="865" y="148">Linux VM</text></g>
+<text x="24" y="194" font-size="11" fill="#8fa3c8">probeTarget reaches a shell host lookup. A hidden targetVm override can select Scopuli.</text>
+</svg>

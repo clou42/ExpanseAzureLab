@@ -58,26 +58,32 @@ The folks working for the OPA on the Tycho terminal clearly prioritize function 
 
 In the leaked environment variables the URL of the deployed source code can be found. That one leaks the name of the storage account labpallas which also holds some other juicy information, like Alex's credentials. 
 
-#### Docking Dispatch (queued worker identity)
+#### Docking Dispatch (Run Command RCE on Rocinante)
+
+![Docking Dispatch: Tycho Terminal → Docking Queue → Docking Worker → Rocinante](snippets/docking_dispatch.png)
 
 `/docking` stores a job in `tycho-db`, sends it through a Storage Queue, and
-shows the Function worker's result in the Operations Feed. The form offers only
-Rocinante, but the handler accepts an extra `targetVm` field. The worker uses
-that target and interpolates `probeTarget` into a shell host lookup.
+shows the Function worker's result in the Operations Feed. By default, the
+worker uses its own managed identity to invoke Run Command on Rocinante. It
+interpolates `probeTarget` into a shell host lookup, allowing command execution
+on that VM.
 
-From the whitelisted client, submit a harmless proof of command execution:
+From the whitelisted client, submit a harmless proof of command execution on
+Rocinante:
 
 ```bash
 curl -i "https://[tycho_terminal_webapp_fqdn]/docking" \
   --data-urlencode 'ship=Rocinante' \
-  --data-urlencode 'targetVm=Scopuli' \
   --data-urlencode 'probeTarget=localhost; hostname; id'
 ```
 
 The response redirects to `/docking`. Wait for the job to complete; the feed
-shows the command output from Scopuli. This gives a Tycho → queued worker →
-Scopuli foothold; continue with [Pivot from Scopuli to Donnager](#pivot-from-scopuli-to-donnager).
-The worker's Run Command role is scoped to Rocinante and Scopuli.
+shows the command output from Rocinante. The form offers only Rocinante, but
+the handler also accepts a hidden `targetVm` field. Adding
+`--data-urlencode 'targetVm=Scopuli'` to the request redirects the same Run
+Command path to Scopuli; from there, continue with
+[Pivot from Scopuli to Donnager](#pivot-from-scopuli-to-donnager). The worker's
+Run Command role is scoped to Rocinante and Scopuli.
 
 ### SSH to Rocinante via Azure AD
 

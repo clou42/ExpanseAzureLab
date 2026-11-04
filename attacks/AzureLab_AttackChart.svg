@@ -45,8 +45,8 @@
 <circle cx="150" cy="1080" r="360" fill="none" stroke="#5d76c0" stroke-width="1" stroke-dasharray="2 9" opacity="0.06"/>
 <circle cx="1780" cy="90" r="200" fill="none" stroke="#5d76c0" stroke-width="1" stroke-dasharray="2 9" opacity="0.10"/>
 <rect x="560" y="740" width="920" height="360" rx="16" fill="none" stroke="#4f6cc0" stroke-width="1.6" stroke-dasharray="9 6" opacity="0.85"/>
-<rect x="574" y="728" width="236" height="24" rx="6" fill="#05070f" stroke="#4f6cc0" stroke-width="1" opacity="0.95"/>
-<text x="584.0" y="745.0" font-size="13" fill="#4f6cc0" font-weight="normal" text-anchor="start" class="font-mono" letter-spacing="2">Space-vnet  /  Space-nsg</text>
+<rect x="1000" y="728" width="236" height="24" rx="6" fill="#05070f" stroke="#4f6cc0" stroke-width="1" opacity="0.95"/>
+<text x="1010" y="745.0" font-size="13" fill="#4f6cc0" font-weight="normal" text-anchor="start" class="font-mono" letter-spacing="2">Space-vnet  /  Space-nsg</text>
 <path d="M295.5,432.4 Q375.1,371.0 463.5,366.6" fill="none" stroke="#37d6e6" stroke-width="7.6" opacity="0.12" stroke-linecap="round"/>
 <path d="M295.5,432.4 Q375.1,371.0 463.5,366.6" fill="none" stroke="#37d6e6" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
 <path d="M475.5,365.9 L462.7,371.1 L466.9,366.4 L462.3,362.1 Z" fill="#37d6e6"/>
@@ -104,6 +104,19 @@
 <path d="M242.3,858.0 Q284.1,678.8 193.9,532.2" fill="none" stroke="#ff5d5d" stroke-width="7.2" opacity="0.12" stroke-linecap="round"/>
 <path d="M242.3,858.0 Q284.1,678.8 193.9,532.2" fill="none" stroke="#ff5d5d" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.95"/>
 <path d="M187.7,522.0 L198.3,530.7 L192.1,529.3 L190.6,535.4 Z" fill="#ff5d5d"/>
+<!-- Docking Dispatch: Run Command on Rocinante by default; targetVm can redirect to Scopuli. -->
+<path d="M292,502 Q299,531 313,568" fill="none" stroke="#6fe3b8" stroke-width="7.6" opacity="0.12" stroke-linecap="round"/>
+<path d="M292,502 Q299,531 313,568" fill="none" stroke="#6fe3b8" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<path d="M321,580 L309,573 L315,574 L317,567 Z" fill="#6fe3b8"/>
+<path d="M520,646 Q525,655 526,660" fill="none" stroke="#6fe3b8" stroke-width="7.6" opacity="0.12" stroke-linecap="round"/>
+<path d="M520,646 Q525,655 526,660" fill="none" stroke="#6fe3b8" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<path d="M532,670 L520,663 L526,664 L529,658 Z" fill="#6fe3b8"/>
+<path d="M620,756 Q616,778 610,797" fill="none" stroke="#6fe3b8" stroke-width="7.6" opacity="0.12" stroke-linecap="round"/>
+<path d="M620,756 Q616,778 610,797" fill="none" stroke="#6fe3b8" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<path d="M607,806 L606,793 L610,798 L615,794 Z" fill="#6fe3b8"/>
+<path d="M716,725 C720,775 810,808 890,817" fill="none" stroke="#6fe3b8" stroke-width="7.6" opacity="0.12" stroke-linecap="round"/>
+<path d="M716,725 C720,775 810,808 890,817" fill="none" stroke="#6fe3b8" stroke-width="2.6" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.95"/>
+<path d="M898,829 L885,824 L891,823 L892,816 Z" fill="#6fe3b8"/>
 <rect x="68.5" y="432.0" width="223" height="86" rx="12" fill="url(#cardGrad)" stroke="#ffcf4d" stroke-width="1.8" filter="url(#soft)"/>
 <rect x="68.5" y="432.0" width="6" height="86" rx="3" fill="#ffcf4d"/>
 <g><circle cx="106.5" cy="469" r="14" fill="none" stroke="#ffcf4d" stroke-width="2"/><ellipse cx="106.5" cy="469" rx="6" ry="14" fill="none" stroke="#ffcf4d" stroke-width="1.6"/><line x1="92.5" y1="469" x2="120.5" y2="469" stroke="#ffcf4d" stroke-width="1.6"/><line x1="94.5" y1="462" x2="118.5" y2="462" stroke="#ffcf4d" stroke-width="1.2" opacity="0.7"/><line x1="94.5" y1="476" x2="118.5" y2="476" stroke="#ffcf4d" stroke-width="1.2" opacity="0.7"/></g>
@@ -202,6 +215,18 @@
 <g><path d="M1570.0,612 L1570.0,598 L1578.0,605 L1586.0,591 L1594.0,605 L1602.0,598 L1602.0,612 Z" fill="none" stroke="#ffd34d" stroke-width="2.4" stroke-linejoin="round"/><line x1="1570.0" y1="615" x2="1602.0" y2="615" stroke="#ffd34d" stroke-width="2.4"/><circle cx="1578.0" cy="600" r="1.7" fill="#ffd34d"/><circle cx="1586.0" cy="600" r="1.7" fill="#ffd34d"/><circle cx="1594.0" cy="600" r="1.7" fill="#ffd34d"/></g>
 <text x="1614.0" y="602.0" font-size="18" fill="#e8eefc" font-weight="bold" text-anchor="start" class="font-mono">CROWN JEWELS</text>
 <text x="1614.0" y="623.0" font-size="12.5" fill="#8fa3c8" font-weight="normal" text-anchor="start" class="font-mono">Contributor on RG</text>
+<rect x="320" y="560" width="235" height="86" rx="12" fill="url(#cardGrad)" stroke="#6fe3b8" stroke-width="1.8" filter="url(#soft)"/>
+<rect x="320" y="560" width="6" height="86" rx="3" fill="#6fe3b8"/>
+<g fill="none" stroke="#6fe3b8" stroke-width="2"><rect x="342" y="584" width="29" height="29" rx="3"/><path d="M347 591 H366 M347 598 H366 M347 605 H361"/></g>
+<text x="383" y="595" font-size="16.5" fill="#e8eefc" font-weight="bold" class="font-mono">Docking Queue</text>
+<text x="383" y="616" font-size="12.5" fill="#8fa3c8" class="font-mono">Storage · two queues</text>
+<rect x="480" y="670" width="236" height="86" rx="12" fill="url(#cardGrad)" stroke="#6fe3b8" stroke-width="1.8" filter="url(#soft)"/>
+<rect x="480" y="670" width="6" height="86" rx="3" fill="#6fe3b8"/>
+<g fill="none" stroke="#6fe3b8" stroke-width="2"><rect x="502" y="695" width="29" height="27" rx="3"/><path d="M507 702 H526 M507 709 H526 M511 716 H523"/></g>
+<text x="543" y="705" font-size="16.5" fill="#e8eefc" font-weight="bold" class="font-mono">Docking Worker</text>
+<text x="543" y="726" font-size="12.5" fill="#8fa3c8" class="font-mono">Function · Run Command</text>
+<rect x="542" y="734" width="161" height="17" rx="8.5" fill="#6fe3b8" opacity="0.16"/>
+<text x="551" y="746" font-size="11" fill="#6fe3b8" class="font-mono">system-assigned MI</text>
 <rect x="305.3" y="364.1" width="146" height="19" rx="9.5" fill="#05070f" stroke="#37d6e6" stroke-width="1" opacity="0.96"/>
 <text x="378.3" y="378.1" font-size="11.5" fill="#37d6e6" font-weight="normal" text-anchor="middle" class="font-mono">SSRF / SQL injection</text>
 <rect x="292.1" y="389.1" width="172" height="19" rx="9.5" fill="#05070f" stroke="#37d6e6" stroke-width="1" opacity="0.96"/>
@@ -242,6 +267,14 @@
 <text x="781.0" y="789.9" font-size="11.5" fill="#ff5d5d" font-weight="normal" text-anchor="middle" class="font-mono">key disclosure</text>
 <rect x="183.9" y="706.4" width="126" height="19" rx="9.5" fill="#05070f" stroke="#ff5d5d" stroke-width="1" opacity="0.96"/>
 <text x="247.0" y="720.4" font-size="11.5" fill="#ff5d5d" font-weight="normal" text-anchor="middle" class="font-mono">command execution</text>
+<rect x="268" y="530" width="157" height="19" rx="9.5" fill="#05070f" stroke="#6fe3b8" stroke-width="1" opacity="0.96"/>
+<text x="346.5" y="544" font-size="11.5" fill="#6fe3b8" text-anchor="middle" class="font-mono">probeTarget injection</text>
+<rect x="390" y="650" width="100" height="19" rx="9.5" fill="#05070f" stroke="#6fe3b8" stroke-width="1" opacity="0.96"/>
+<text x="440" y="664" font-size="11.5" fill="#6fe3b8" text-anchor="middle" class="font-mono">queued job</text>
+<rect x="550" y="766" width="139" height="19" rx="9.5" fill="#05070f" stroke="#6fe3b8" stroke-width="1" opacity="0.96"/>
+<text x="619.5" y="780" font-size="11.5" fill="#6fe3b8" text-anchor="middle" class="font-mono">Run Command RCE</text>
+<rect x="700" y="782" width="155" height="19" rx="9.5" fill="#05070f" stroke="#6fe3b8" stroke-width="1" opacity="0.96"/>
+<text x="777.5" y="796" font-size="11.5" fill="#6fe3b8" text-anchor="middle" class="font-mono">targetVm: Scopuli</text>
 <text x="70.0" y="52.0" font-size="34" fill="#e8eefc" font-weight="bold" text-anchor="start" class="font-mono" letter-spacing="6">EXPANSE  AZURE  LAB</text>
 <rect x="72" y="60" width="430" height="3" rx="1.5" fill="url(#titleRule)"/>
 <text x="72.0" y="84.0" font-size="15" fill="#8fa3c8" font-weight="normal" text-anchor="start" class="font-mono" letter-spacing="1">Attack Navigation Chart — resources · paths · loot</text>
@@ -251,7 +284,7 @@
 <text x="180.0" y="320.0" font-size="12.5" fill="#ffcf4d" font-weight="normal" text-anchor="middle" class="font-mono" letter-spacing="1">OPERATOR ▸ Internet</text>
 <path d="M180,330 L180,418" stroke="#ffcf4d" stroke-width="2" stroke-dasharray="5 5" opacity="0.85"/>
 <path d="M180.0,430.0 L175.5,417.0 L180.0,421.4 L184.5,417.0 Z" fill="#ffcf4d"/>
-<rect x="1356" y="918" width="432" height="166" rx="12" fill="#05070f" stroke="#33406b" stroke-width="1.3" opacity="0.94"/>
+<rect x="1356" y="918" width="432" height="186" rx="12" fill="#05070f" stroke="#33406b" stroke-width="1.3" opacity="0.94"/>
 <text x="1372.0" y="940.0" font-size="14" fill="#e8eefc" font-weight="bold" text-anchor="start" class="font-mono" letter-spacing="3">LEGEND</text>
 <line x1="1372" y1="960" x2="1402" y2="960" stroke="#37d6e6" stroke-width="3"/>
 <path d="M1408.0,960.0 L1398.0,964.0 L1401.4,960.0 L1398.0,956.0 Z" fill="#37d6e6"/>
@@ -268,7 +301,10 @@
 <line x1="1372" y1="1040" x2="1402" y2="1040" stroke="#ff5d5d" stroke-width="3" stroke-dasharray="7 5"/>
 <path d="M1408.0,1040.0 L1398.0,1044.0 L1401.4,1040.0 L1398.0,1036.0 Z" fill="#ff5d5d"/>
 <text x="1420.0" y="1044.0" font-size="12" fill="#8fa3c8" font-weight="normal" text-anchor="start" class="font-mono">V6 side loop — back to the web app</text>
-<path d="M1371.5,1060.75 L1378,1057.5 L1384.5,1060.75 L1378,1070.5 Z" fill="#ffd34d" stroke="#1a1200" stroke-width="0.7"/>
-<text x="1392.0" y="1068.0" font-size="12" fill="#8fa3c8" font-weight="normal" text-anchor="start" class="font-mono">= loot / credential reachable here</text>
+<line x1="1372" y1="1060" x2="1402" y2="1060" stroke="#6fe3b8" stroke-width="3"/>
+<path d="M1408,1060 L1398,1064 L1401.4,1060 L1398,1056 Z" fill="#6fe3b8"/>
+<text x="1420" y="1064" font-size="12" fill="#8fa3c8" class="font-mono">Road D — docking → Rocinante (Scopuli override)</text>
+<path d="M1371.5,1080.75 L1378,1077.5 L1384.5,1080.75 L1378,1090.5 Z" fill="#ffd34d" stroke="#1a1200" stroke-width="0.7"/>
+<text x="1392.0" y="1088.0" font-size="12" fill="#8fa3c8" font-weight="normal" text-anchor="start" class="font-mono">= loot / credential reachable here</text>
 <rect width="1840" height="1200" fill="url(#vignette)"/>
 </svg>
