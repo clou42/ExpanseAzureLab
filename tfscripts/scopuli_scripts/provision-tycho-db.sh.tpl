@@ -12,12 +12,37 @@
 set -e
 
 export DEBIAN_FRONTEND="noninteractive"
-apt-get update
-apt-get install -y wget curl apt-transport-https gnupg jq
+
+# Ubuntu's first-boot updates can hold the apt locks while this VM extension
+# starts. Retry only lock contention; fail immediately for other apt errors.
+apt_get() {
+  local attempt output
+  for ((attempt = 1; attempt <= 60; attempt++)); do
+    if output=$(apt-get "$@" 2>&1); then
+      printf '%s\n' "$output"
+      return 0
+    fi
+
+    if ! grep -Eq 'Could not get lock|Unable to acquire.*lock|Unable to lock directory' <<< "$output"; then
+      printf '%s\n' "$output" >&2
+      return 1
+    fi
+
+    if ((attempt == 60)); then
+      printf 'apt-get %s: lock still held after 10 minutes\n%s\n' "$*" "$output" >&2
+      return 1
+    fi
+    printf 'apt-get %s: package manager busy (attempt %d/60); retrying in 10 seconds\n' "$*" "$attempt" >&2
+    sleep 10
+  done
+}
+
+apt_get update
+apt_get install -y wget curl apt-transport-https gnupg jq
 curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -
 curl https://packages.microsoft.com/config/ubuntu/20.04/prod.list > /etc/apt/sources.list.d/msprod.list
-apt-get update
-apt-get install sqlcmd
+apt_get update
+apt_get install -y sqlcmd
 
 # Seed schema + data from the inlined init script (no public blob).
 echo "${expanse_init_b64}" | base64 -d > /tmp/expanse_init.sql

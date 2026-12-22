@@ -2,8 +2,12 @@ config = {
   # Choose region to deploy to. This influences cost. 
   # Keep in mind: Not all regions offer all machine types. Not all regions are availiable from everythere in the world
   region = "westeurope"
-  # Public IP for firewall whitelisting on DBs, VMs, and webapp. 
-  client_ip = "198.51.100.1"
+  # Optional. AKS uses the lab region by default.
+  # aks_region = "northeurope"
+  # Public IPv4 addresses for SQL, all three VMs, the web app, and the docking worker (including SCM).
+  # Use individual addresses without /32. At least one address is required.
+  client_ips = ["198.51.100.1", "203.0.113.2"]
+  # Legacy client_ip = "198.51.100.1" is also supported and merged with this list.
   # Subscription ID to deploy in 
   subscription_id = "12345678-1234-1234-1234-123456781234"
   # Resource group name to create for the Lab

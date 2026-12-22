@@ -14,27 +14,27 @@ output "tycho_terminal_webapp_fqdn" {
 # VMs
 # -------------------------
 output "Rocinante_public_IP" {
-  description = "This value allows connecting via SSH to the Rocinante VM using the configured SSH key. Only works if client_ip is configured."
+  description = "Connect via SSH to Rocinante using the configured SSH key from an allowed client IP."
   value       = var.config.verbose ? azurerm_public_ip.res-15.ip_address : null
 }
 
 output "Rocinante_admin_user" {
-  description = "This value allows connecting via SSH to the Rocinante VM using the configured SSH key. Only works if client_ip is configured."
+  description = "SSH username for Rocinante; connections must originate from an allowed client IP."
   value       = var.config.verbose ? azurerm_linux_virtual_machine.rocinante.admin_username : null
 }
 
 output "Scopuli_public_IP" {
-  description = "This value allows connecting via SSH to the Scopuli VM using the configured SSH key. Only works if client_ip is configured."
+  description = "Connect via SSH to Scopuli using the configured SSH key from an allowed client IP."
   value       = var.config.verbose ? azurerm_public_ip.res-16.ip_address : null
 }
 
 output "Scopuli_admin_user" {
-  description = "This value allows connecting via SSH to the Scopuli VM using the configured SSH key. Only works if client_ip is configured."
+  description = "SSH username for Scopuli; connections must originate from an allowed client IP."
   value       = var.config.verbose ? azurerm_linux_virtual_machine.scopuli.admin_username : null
 }
 
 output "Donnager_public_IP" {
-  description = "This value allows connecting via RDP to the Donnager Windows VM. Only works if client_ip is configured."
+  description = "Connect via RDP to Donnager from an allowed client IP."
   value       = var.config.verbose ? azurerm_public_ip.donnager_ip.ip_address : null
 }
 
@@ -89,7 +89,13 @@ output "tenant_id" {
 # Firewall info
 # -------------------------
 output "whitelisted_client_ip" {
-  value = var.config.verbose ? "The client_ip ${var.config.client_ip} is whitelisted in the DB, VM firewalls, and tycho-terminal web app (and SCM)." : null
+  description = "Legacy output name; reports all configured client IPs."
+  value       = var.config.verbose ? "Client IPs ${join(", ", local.client_ips)} are whitelisted in the DB, VM firewalls, tycho-terminal web app, and docking worker Function (including SCM)." : null
+}
+
+output "whitelisted_client_ips" {
+  description = "Effective client IPv4 allowlist shared by SQL, the VM NSG, and the Tycho web app and SCM."
+  value       = var.config.verbose ? local.client_ips : null
 }
 
 # -------------------------

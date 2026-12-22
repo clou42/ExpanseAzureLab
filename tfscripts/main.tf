@@ -1,11 +1,13 @@
 variable "config" {
   description = "Configuration values including credentials, keys, and metadata."
   type = object({
-    client_ip                  = string
+    client_ip                  = optional(string, "") # Legacy single-IP configuration.
+    client_ips                 = optional(list(string), [])
     subscription_id            = string
     rocinante_ssh_key          = string
     scopuli_ssh_key            = string
     region                     = string
+    aks_region                 = optional(string, "")
     resource_grp_name          = string
     scopuli_ssh_user           = string
     tycho_sa_username          = string
@@ -16,6 +18,23 @@ variable "config" {
     verbose                    = bool
     heartbeat_interval_minutes = number
   })
+
+  validation {
+    condition = alltrue([
+      for ip in concat(var.config.client_ip == "" ? [] : [var.config.client_ip], var.config.client_ips) :
+      can(cidrnetmask("${trimspace(ip)}/32")) && try(trimspace(ip) != "0.0.0.0", false)
+    ])
+    error_message = "client_ips (and legacy client_ip) must contain individual IPv4 addresses, without CIDR suffixes. Blank entries, IPv6 and 0.0.0.0 are not supported."
+  }
+
+  validation {
+    condition = length(distinct(compact([
+      for ip in concat([var.config.client_ip], var.config.client_ips) : try(trimspace(ip), "")
+      ]))) >= 1 && length(distinct(compact([
+      for ip in concat([var.config.client_ip], var.config.client_ips) : try(trimspace(ip), "")
+    ]))) <= 255
+    error_message = "Configure between 1 and 255 distinct client IPv4 addresses using client_ips or legacy client_ip. An empty allowlist is not permitted."
+  }
 }
 # Create random integer for unique names (used for Ganymede, tycho server, etc.)
 resource "random_integer" "ri" {
@@ -51,9 +70,15 @@ data "azurerm_client_config" "current" {}
 
 # Create local variables
 locals {
-  domain_name = data.azuread_domains.default.domains.0.domain_name
-  users       = csvdecode(file("${path.module}/users.csv"))
-  users_map   = { for user in local.users : user.first_name => user }
+  # Share one normalized allowlist across the NSG, SQL, web app and SCM.
+  # Keep the legacy IP first so existing SQL firewall resources stay in place.
+  client_ips = distinct(compact([
+    for ip in concat([var.config.client_ip], var.config.client_ips) : try(trimspace(ip), "")
+  ]))
+  client_ip_rules = { for index, ip in local.client_ips : ip => index }
+  domain_name     = data.azuread_domains.default.domains.0.domain_name
+  users           = csvdecode(file("${path.module}/users.csv"))
+  users_map       = { for user in local.users : user.first_name => user }
   # Read secret timeouts timestamp
   end_date = var.config.end_date
 }
@@ -836,27 +861,27 @@ resource "azurerm_linux_web_app" "tycho-terminal" {
     app_command_line = "node app.js"
     application_stack { node_version = "22-lts" }
 
-    # Restrict access to client_ip only (same whitelist as DB and VM NSGs)
-    ip_restriction_default_action     = var.config.client_ip != "" ? "Deny" : "Allow"
-    scm_ip_restriction_default_action = var.config.client_ip != "" ? "Deny" : "Allow"
+    # Use the same allowlist as SQL and the VM NSG, denying unmatched clients.
+    ip_restriction_default_action     = "Deny"
+    scm_ip_restriction_default_action = "Deny"
 
     dynamic "ip_restriction" {
-      for_each = var.config.client_ip != "" ? [1] : []
+      for_each = local.client_ip_rules
       content {
-        ip_address = "${var.config.client_ip}/32"
+        ip_address = "${ip_restriction.key}/32"
         action     = "Allow"
-        name       = "AllowClientIP"
-        priority   = 100
+        name       = ip_restriction.value == 0 ? "AllowClientIP" : "AllowClientIP-${replace(ip_restriction.key, ".", "-")}"
+        priority   = 100 + ip_restriction.value
       }
     }
-    # Restrict SCM (Kudu) to same IP so deployment/config is not exposed
+    # Restrict SCM (Kudu) to the same addresses as the main site.
     dynamic "scm_ip_restriction" {
-      for_each = var.config.client_ip != "" ? [1] : []
+      for_each = local.client_ip_rules
       content {
-        ip_address = "${var.config.client_ip}/32"
+        ip_address = "${scm_ip_restriction.key}/32"
         action     = "Allow"
-        name       = "AllowClientIP"
-        priority   = 100
+        name       = scm_ip_restriction.value == 0 ? "AllowClientIP" : "AllowClientIP-${replace(scm_ip_restriction.key, ".", "-")}"
+        priority   = 100 + scm_ip_restriction.value
       }
     }
   }
@@ -1354,7 +1379,7 @@ resource "azurerm_network_security_group" "res-11" {
   ]
 }
 
-## Define the network security roles, that allows full network access to the Space-nsg only from the defined "client_ip" (in terraform.tfvars)
+## Allow inbound TCP/UDP to all three VMs from the configured client addresses.
 resource "azurerm_network_security_rule" "res-12" {
   access                      = "Allow"
   destination_address_prefix  = "*"
@@ -1365,7 +1390,7 @@ resource "azurerm_network_security_rule" "res-12" {
   priority                    = 300
   protocol                    = "Tcp"
   resource_group_name         = azurerm_resource_group.res-114.name
-  source_address_prefix       = var.config.client_ip
+  source_address_prefixes     = local.client_ips
   source_port_range           = "*"
   depends_on = [
     azurerm_network_security_group.res-11,
@@ -1382,7 +1407,7 @@ resource "azurerm_network_security_rule" "res-12-udp" {
   priority                    = 301
   protocol                    = "Udp"
   resource_group_name         = azurerm_resource_group.res-114.name
-  source_address_prefix       = var.config.client_ip
+  source_address_prefixes     = local.client_ips
   source_port_range           = "*"
   depends_on = [
     azurerm_network_security_group.res-11,
@@ -1655,16 +1680,26 @@ resource "azurerm_mssql_firewall_rule" "res-99" {
   ]
 }
 
-## Create a firewall rule to allow the client_ip from terraform.tfvars to connect to the MSSQL server tycho
+## Retain the original firewall resource/name for the first IP during upgrades.
 resource "azurerm_mssql_firewall_rule" "res-100" {
-  end_ip_address   = var.config.client_ip
+  end_ip_address   = try(local.client_ips[0], null)
   name             = "ClientIp-public-IP"
   server_id        = azurerm_mssql_server.tycho.id
-  start_ip_address = var.config.client_ip
+  start_ip_address = try(local.client_ips[0], null)
   depends_on = [
     azurerm_mssql_server.tycho,
   ]
 }
+
+resource "azurerm_mssql_firewall_rule" "additional_clients" {
+  for_each = toset(slice(local.client_ips, min(1, length(local.client_ips)), length(local.client_ips)))
+
+  name             = "ClientIp-${replace(each.key, ".", "-")}"
+  server_id        = azurerm_mssql_server.tycho.id
+  start_ip_address = each.key
+  end_ip_address   = each.key
+}
+
 resource "azurerm_mssql_server_security_alert_policy" "res-105" {
   resource_group_name = azurerm_resource_group.res-114.name
   server_name         = azurerm_mssql_server.tycho.name
@@ -1796,8 +1831,8 @@ resource "azurerm_virtual_machine_extension" "scopuli_sql_provision" {
 
 resource "azurerm_kubernetes_cluster" "earth_fleet" {
   name                = "un_fleet_${var.config.lab_uniq_id}"
-  location            = var.config.region
-  resource_group_name = var.config.resource_grp_name
+  location            = coalesce(trimspace(var.config.aks_region), azurerm_resource_group.res-114.location)
+  resource_group_name = azurerm_resource_group.res-114.name
   dns_prefix          = "unfleet${var.config.lab_uniq_id}"
   # Version intentionally unpinned: AKS assigns its current default.
 
@@ -1836,7 +1871,7 @@ resource "azurerm_kubernetes_cluster" "earth_fleet" {
 
 data "azurerm_kubernetes_cluster" "earth_fleet_identity" {
   name                = azurerm_kubernetes_cluster.earth_fleet.name
-  resource_group_name = var.config.resource_grp_name
+  resource_group_name = azurerm_resource_group.res-114.name
 
   depends_on = [azurerm_kubernetes_cluster.earth_fleet]
 }
@@ -1853,7 +1888,7 @@ resource "azurerm_role_assignment" "aks_kv_secrets_user" {
 }
 
 data "azurerm_resources" "verify_aks_kv_assignment" {
-  resource_group_name = var.config.resource_grp_name
+  resource_group_name = azurerm_resource_group.res-114.name
   type                = "Microsoft.Authorization/roleAssignments"
   required_tags       = {}
   depends_on          = [azurerm_role_assignment.aks_kv_secrets_user]

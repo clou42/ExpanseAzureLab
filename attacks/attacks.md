@@ -204,7 +204,7 @@ curl -s -X POST -H "Authorization: Bearer $ARM_TOKEN" \
 EOF
 ```
 
-The `Donnager` admin (from the verbose output) is also reachable directly via RDP on the whitelisted `client_ip`.
+The `Donnager` admin (from the verbose output) is also reachable directly via RDP from any address in `client_ips` (or legacy `client_ip`).
 
 ### Donnager MI to Key Vault
 

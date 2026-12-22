@@ -47,6 +47,30 @@ resource "azurerm_linux_function_app" "docking_worker" {
   site_config {
     always_on = true
     application_stack { node_version = "22" }
+
+    # The queue trigger polls Storage outbound; no public HTTP ingress is needed.
+    ip_restriction_default_action     = "Deny"
+    scm_ip_restriction_default_action = "Deny"
+
+    dynamic "ip_restriction" {
+      for_each = local.client_ip_rules
+      content {
+        ip_address = "${ip_restriction.key}/32"
+        action     = "Allow"
+        name       = ip_restriction.value == 0 ? "AllowClientIP" : "AllowClientIP-${replace(ip_restriction.key, ".", "-")}"
+        priority   = 100 + ip_restriction.value
+      }
+    }
+
+    dynamic "scm_ip_restriction" {
+      for_each = local.client_ip_rules
+      content {
+        ip_address = "${scm_ip_restriction.key}/32"
+        action     = "Allow"
+        name       = scm_ip_restriction.value == 0 ? "AllowClientIP" : "AllowClientIP-${replace(scm_ip_restriction.key, ".", "-")}"
+        priority   = 100 + scm_ip_restriction.value
+      }
+    }
   }
 
   app_settings = {

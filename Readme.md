@@ -27,17 +27,28 @@ All Terraform related operations have to be conducted from inside the `tfscripts
 ### terraform.tfvars
 
 Create a copy of the `terraform.tfvars.example` file with the name `terraform.tfvars`. This will be your lab configuration.
-Configure your public IP as `client_ip`, your `subscription_id` in the `terraform.tfvars` file. If needed you can also change the deployment region in that file.
+Configure your public IPv4 addresses as `client_ips` and your `subscription_id` inside the `config` object in `terraform.tfvars`. If needed you can also change the deployment region in that file.
 ```hcl
-client_ip = "198.51.100.1" # Public IP for firewall whitelisting on DBs and VMs.
+client_ips = ["198.51.100.1", "203.0.113.2"]
 subscription_id = "12345678-1234-1234-1234-123456781234"
 ```
+
+The allowlist applies to inbound TCP/UDP on all three VMs, the Tycho SQL server, the Tycho web app, and the docking worker Function, including both apps' SCM/Kudu endpoints. Use 1–255 individual IPv4 addresses, without `/32` or other CIDR suffixes. Duplicate addresses are removed. Empty lists and invalid addresses are rejected rather than opening access. The 255-address limit leaves room for the existing Azure-services rule within SQL's 256 server firewall rules.
+
+The docking worker continues to poll its Storage Queue after the inbound restriction is applied. Deploy the Function package from an allowlisted client IP because its SCM endpoint uses the same restriction.
+
+Existing `client_ip = "198.51.100.1"` configurations still work. If both `client_ip` and `client_ips` are set, their addresses are combined, with the legacy address first. The first address keeps the existing SQL client firewall rule; additional addresses get separate rules. Keep the first address in place when extending an existing list.
+
+This setting does not restrict Storage accounts, Key Vault, or the AKS API. SQL also retains its existing “Allow Azure services” rule and VNet access for lab workflows; the client allowlist is not an exclusive network boundary for the whole lab.
+
 If you do not know your subscription_id, navigate to `Subscriptions` in the Azure Portal, choose the right subscription and copy the ID:
 
 ![Img20240628152018](images/20240628152018.png)
 
 ![Img20240628152059.png](images/20240628152059.png)
 
+
+AKS uses the lab region by default. If Azure reports `AKSCapacityHeavyUsage`, you can set `aks_region = "northeurope"` inside `config` to place only the cluster in another region. Keep `region` unchanged for an existing lab. Changing the location of an existing cluster requires replacement.
 
 You can set a name for the resource group that will be holding your lab resources via the parameter:
 `resource_grp_name = "ExpanseAzureSecLab"`. While the default is fine, it might make sense to make different instances distinguishable. 
@@ -86,10 +97,12 @@ The easiest way to deploy is the `deploy.sh` wrapper. From the project root, run
 It runs `terraform init` and then the three Terraform apply steps in the correct order (see *Manual deployment* below for what each step does). Useful flags:
 
 - `--auto-approve` — non-interactive deployment, skips the Terraform confirmation prompts (`./deploy.sh --auto-approve`).
-- `--client-ip <ip>` — set the whitelisted client IP in `terraform.tfvars` before deploying.
-- `--use-current-ip` — auto-detect your public IP for the whitelist (requires `terraform.tfvars` to exist).
+- `--client-ip <ip>` — repeat to supply multiple public IPv4 addresses, e.g. `./deploy.sh --client-ip 198.51.100.1 --client-ip 203.0.113.2`.
+- `--use-current-ip` — add your detected public IPv4 address to the addresses supplied by `--client-ip`.
 - `--destroy` — tear the lab down again (add `--auto-approve` to skip the confirmation prompt).
 - `--help` — the full option list.
+
+IP flags replace the saved allowlist with the supplied addresses, set legacy `client_ip` to an empty string if present, and preserve the rest of `terraform.tfvars`. Without IP flags, the saved configuration is used as-is. Updating IPs through the wrapper requires Python 3 (standard library only); alternatively, edit `config.client_ips` manually. IP flags are ignored in destroy mode.
 
 ### Manual deployment (Terraform)
 
@@ -193,7 +206,7 @@ tenant_id = "yourtenantid"
 tycho_db_sa_sp_client_id = "96a7d1d6-ce74-4fb4-b577-da55563c97fc"
 tycho_db_sp_client_secret = "[redacted]"
 tycho_fqdn = "[your_tycho_random_name].database.windows.net"
-whitelisted_client_ip = "The client_ip [your_ip] is whitelisted in the DB and VM firewalls."
+whitelisted_client_ips = ["198.51.100.1", "203.0.113.2"]
 ```
 The public IPs of the VMs allow for SSH connections using the configured SSH key and the user from the output.
 
